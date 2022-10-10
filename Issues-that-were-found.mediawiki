@@ -1,0 +1,7 @@
+*Uninstall string is written in cmake 3.22.2 with doublequotes, this caused problems
+** Now uninstall string can be quoted of unquoted (with double-quotes) 
+**This was fixed with official patches from gitlab.kitware.com/cmake
+* 64-bit version was writing some settings to 32-bit registry under WOW6432Nodes, but components were always correctly written to 64-bit registry
+**This was fixed by adding a CPACK_NSIS_ONINST_REGVIEW to /usr/share/cmake/Modules/Internals/CPack/NSIS.template.in
+***This is not a very good solution
+**Maybe the checking for 64-bit version in the cmake/pack.cmake is not working, I'll dig into that when I get inspiration and time

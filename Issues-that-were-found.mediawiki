@@ -5,3 +5,7 @@
 **This was fixed by adding a CPACK_NSIS_ONINST_REGVIEW to /usr/share/cmake/Modules/Internals/CPack/NSIS.template.in
 ***This is not a very good solution
 **Maybe the checking for 64-bit version in the cmake/pack.cmake is not working, I'll dig into that when I get inspiration and time
+
+If user wants to change versions 32-bit -> 64-bit or 64-bit -> 32-bit the previous version needs to be uninstalled from Windows 10 Add/Remove Software. When staying in same bit length, installing and and uninstalling works fine.
+
+I have now some good experience of the  NSIS installer and cpack/cmake, I could even write an uninstaller that uses SETX to set path, now it is written to PATH environment variable. PATH-variable has some maximum length issues, SETX does not have. This would take from days to couple of weeks :) 
